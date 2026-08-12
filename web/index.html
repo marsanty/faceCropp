@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>faceCropp - 面部切图</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>faceCropp</h1>
+      <p class="subtitle">上传图片或拍照，自动切出 900×1200 面部图</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="upload">上传图片</button>
+      <button class="tab-btn" data-tab="camera">拍照</button>
+    </div>
+
+    <!-- 上传 Tab -->
+    <section id="tab-upload" class="tab-panel active">
+      <div class="dropzone" id="dropzone">
+        <input type="file" id="fileInput" accept="image/jpeg,image/png" hidden>
+        <div class="dropzone-inner">
+          <svg viewBox="0 0 24 24" width="48" height="48"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+          <p>点击选择图片或拖入此处</p>
+          <p class="hint">支持 JPEG / PNG，最大 20MB</p>
+        </div>
+      </div>
+      <button id="uploadBtn" class="primary-btn" disabled>开始处理</button>
+    </section>
+
+    <!-- 拍照 Tab -->
+    <section id="tab-camera" class="tab-panel">
+      <div class="camera-wrap">
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="capture" hidden></canvas>
+        <div class="camera-controls">
+          <button id="startCamBtn" class="primary-btn">开启摄像头</button>
+          <button id="snapBtn" class="primary-btn" disabled>拍照</button>
+          <label class="switch-label">
+            <input type="checkbox" id="torchToggle">
+            <span>亮度平衡（自动）</span>
+          </label>
+        </div>
+        <p id="cameraStatus" class="status"></p>
+      </div>
+    </section>
+
+    <!-- 处理中 -->
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>正在处理...</p>
+    </div>
+
+    <!-- 结果 -->
+    <section id="result" class="result hidden">
+      <h2>处理结果</h2>
+      <div class="result-grid">
+        <div class="result-item">
+          <h3>原图（含人脸框）</h3>
+          <div class="image-wrap">
+            <img id="origImg" alt="原图">
+            <div class="face-box" id="faceBox"></div>
+          </div>
+        </div>
+        <div class="result-item">
+          <h3>面部切片 (900×1200)</h3>
+          <img id="cropImg" alt="切片">
+          <a id="downloadLink" class="download-btn" download="facecropp-900x1200.jpg">下载切片</a>
+        </div>
+      </div>
+      <div class="info">
+        <p>检测到人脸: <span id="hasFace">-</span></p>
+        <p>人脸框: <span id="faceInfo">-</span></p>
+        <p>原图平均亮度: <span id="brightness">-</span></p>
+        <p>切片尺寸: <span id="size">-</span></p>
+      </div>
+    </section>
+
+    <p id="error" class="error hidden"></p>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
